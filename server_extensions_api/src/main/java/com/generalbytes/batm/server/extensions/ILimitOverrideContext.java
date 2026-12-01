@@ -61,6 +61,14 @@ public interface ILimitOverrideContext {
     TransactionPaymentType getPaymentType();
 
     /**
+     * The ID of the compliance tier the limits are calculated for, or {@code null} if the terminal does not use a compliance
+     * scheme (it uses AML/KYC settings). The tiers are listed by {@code IExtensionContext#getComplianceTiers()}.
+     *
+     * @return compliance tier ID, or {@code null}
+     */
+    Long getComplianceTierId();
+
+    /**
      * The local ID of the transaction being prepared, or {@code null} if it is not known at this point.
      * It stays the same for the whole transaction, so it can be used to correlate calls for one customer session.
      *
