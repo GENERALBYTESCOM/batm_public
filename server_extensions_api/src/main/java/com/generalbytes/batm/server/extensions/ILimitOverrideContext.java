@@ -3,9 +3,9 @@ package com.generalbytes.batm.server.extensions;
 /**
  * Describes the transaction for which the limits are about to be calculated.
  *
- * @see ITransactionListener#overrideTransactionLimits(LimitOverrideContext)
+ * @see ITransactionListener#overrideTransactionLimits(ILimitOverrideContext)
  */
-public interface LimitOverrideContext {
+public interface ILimitOverrideContext {
 
     /**
      * Direction of the transaction the limits are calculated for.
@@ -40,9 +40,9 @@ public interface LimitOverrideContext {
     /**
      * The cryptocurrency involved in the transaction (e.g. BTC, ETH, LTC).
      *
-     * @return cryptocurrency code
+     * @return crypto currency code
      */
-    String getCryptocurrency();
+    String getCryptoCurrency();
 
     /**
      * The destination crypto address, or {@code null} if it is not known at this point (e.g. in the sell flow).

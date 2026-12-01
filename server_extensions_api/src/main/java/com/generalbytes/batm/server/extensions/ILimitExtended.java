@@ -20,7 +20,6 @@ public interface ILimitExtended extends ILimit {
      * cpq - cash per calendar quarter
      * cpy - cash per calendar year
      * ct - total cash identity limit
-     * The shortcuts of the limits that can be overridden by an extension are available in {@link TransactionLimitKey}.
      * resulting_limit - effective current limit
      */
     String getLimitType();
