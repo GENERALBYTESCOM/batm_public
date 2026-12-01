@@ -217,6 +217,23 @@ public interface ITransactionRequest {
     }
 
     /**
+     * QR code data shown to the customer after a buy transaction.
+     *
+     * @return QR code data, or null if none
+     */
+    default String getQrCodeData() {
+        return null;
+    }
+
+    /**
+     * Sets QR code data shown to the customer after a buy transaction.
+     *
+     * @param qrCodeData QR code data, or null if none
+     */
+    default void setQrCodeData(String qrCodeData) {
+    }
+
+    /**
      * Whether the terminal should show a post-transaction dialog to the customer.
      */
     default boolean shouldShowPostTransactionDialog() {
