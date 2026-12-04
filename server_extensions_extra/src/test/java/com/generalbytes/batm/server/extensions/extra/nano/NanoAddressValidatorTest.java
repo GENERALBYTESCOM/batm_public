@@ -38,4 +38,16 @@ class NanoAddressValidatorTest {
         assertFalse(VALIDATOR.isAddressValid(""));
     }
 
+    @Test
+    void testChecksumMismatch() {
+        // One character changed in the checksum part
+        assertFalse(VALIDATOR.isAddressValid("nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiy"));
+        // One character changed in the public key part
+        assertFalse(VALIDATOR.isAddressValid("nano_34qkpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz"));
+        assertFalse(VALIDATOR.isAddressValid("xrb_34qkpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz"));
+        assertFalse(VALIDATOR.isAddressValid("nano:nano_34qkpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz"));
+        // Two adjacent characters swapped
+        assertFalse(VALIDATOR.isAddressValid("nano_396sch48s3jmzq1bk31pxxpz64rn7joj38emj4ueypkb9p9mzrym34obz6ec"));
+    }
+
 }
