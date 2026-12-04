@@ -1,5 +1,7 @@
 package com.generalbytes.batm.server.extensions.extra.nano.util;
 
+import org.bouncycastle.crypto.digests.Blake2bDigest;
+
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Arrays;
@@ -19,6 +21,9 @@ public class NanoUtil {
      */
     private static final Pattern ADDR_PATTERN =
             Pattern.compile("^(?:(\\w+):)?(\\w+)_([13][13456789abcdefghijkmnopqrstuwxyz]{59})(?:\\?.*)?$");
+
+    private static final String ADDR_ALPHABET = "13456789abcdefghijkmnopqrstuwxyz";
+    private static final BigInteger CHECKSUM_MASK = BigInteger.ONE.shiftLeft(40).subtract(BigInteger.ONE);
 
     private final int unitExp;
     private final String uriScheme, defaultPrefix;
@@ -48,8 +53,41 @@ public class NanoUtil {
         String prefix = m.group(2);
         if (Arrays.stream(allPrefixes).noneMatch(prefix::equalsIgnoreCase))
             throw new IllegalArgumentException("Invalid address \"" + addr + "\" (unsupported prefix).");
+        if (!isChecksumValid(m.group(3)))
+            throw new IllegalArgumentException("Invalid address \"" + addr + "\" (checksum mismatch).");
 
         return defaultPrefix + "_" + m.group(3);
+    }
+
+    /*
+     * The 60 encoded characters carry 4 zero padding bits, the 256-bit public key and a 40-bit checksum, which is the
+     * 5-byte Blake2b digest of the public key in reverse byte order.
+     */
+    private static boolean isChecksumValid(String encoded) {
+        BigInteger value = BigInteger.ZERO;
+        for (int i = 0; i < encoded.length(); i++) {
+            value = value.shiftLeft(5).or(BigInteger.valueOf(ADDR_ALPHABET.indexOf(encoded.charAt(i))));
+        }
+        byte[] publicKey = toUnsignedBytes(value.shiftRight(40), 32);
+        byte[] checksum = toUnsignedBytes(value.and(CHECKSUM_MASK), 5);
+
+        Blake2bDigest digest = new Blake2bDigest(40);
+        digest.update(publicKey, 0, publicKey.length);
+        byte[] expected = new byte[5];
+        digest.doFinal(expected, 0);
+        for (int i = 0; i < expected.length; i++) {
+            if (expected[i] != checksum[expected.length - 1 - i])
+                return false;
+        }
+        return true;
+    }
+
+    private static byte[] toUnsignedBytes(BigInteger value, int length) {
+        byte[] bytes = value.toByteArray();
+        byte[] out = new byte[length];
+        int copy = Math.min(bytes.length, length);
+        System.arraycopy(bytes, bytes.length - copy, out, length - copy, copy);
+        return out;
     }
 
     public void validateAmount(BigDecimal amount) {
