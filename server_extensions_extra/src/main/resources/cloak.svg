@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect id="backgroundrect" width="100%" height="100%" x="0" y="0" fill="none" stroke="none"/>
     <style type="text/css">.st0{fill:url(#path4251-6_1_);}
         .st1{fill:#FFFFFF;}
-        .st2{opacity:0.5;fill:#FFFFFF;stroke:#000000;stroke-width:0.5;enable-background:new    ;}
+        .st2{opacity:0.5;fill:#FFFFFF;enable-background:new    ;stroke:none;}
         .st3{fill:#F04E25;}</style>
 
     <g style="">
