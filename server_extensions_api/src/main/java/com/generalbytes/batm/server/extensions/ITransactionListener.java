@@ -112,6 +112,24 @@ public interface ITransactionListener {
     }
 
     /**
+     * Allows the operator to override the following values in {@link ITransactionRequest} after the transaction has been processed
+     * (submitted, queued, failed or refused by {@link #isTransactionApproved(ITransactionRequest)}), right before the result is
+     * returned to the terminal.
+     * <ul>
+     *     <li>showPostTransactionDialog</li>
+     *     <li>postTransactionDialogMessage</li>
+     *     <li>qrCodeData</li>
+     * </ul>
+     * Changes to other values are ignored. This method is called for BUY, SELL and ORDER transactions.
+     * @param request The transaction request with the outcome of processing, including the values returned from
+     *                {@link #overrideTransactionRequest(ITransactionRequest)}.
+     * @return {@link ITransactionRequest} that may contain modified values; {@code null} keeps the request unchanged.
+     */
+    default ITransactionRequest overrideTransactionRequestAfterProcessing(IProcessedTransactionRequest request) {
+        return request;
+    }
+
+    /**
      * Called when there is an Output Queue configured for a BUY transaction on the server
      * and the transaction is about to be queued instead.
      * The default rules for inserting into the given queue (configured in Output Queue in admin) are passed in as an argument
