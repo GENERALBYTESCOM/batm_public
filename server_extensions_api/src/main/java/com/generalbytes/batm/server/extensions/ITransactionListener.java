@@ -118,7 +118,7 @@ public interface ITransactionListener {
      * <ul>
      *     <li>showPostTransactionDialog</li>
      *     <li>postTransactionDialogMessage</li>
-     *     <li>qrCodeData (BUY only)</li>
+     *     <li>qrCodeData</li>
      * </ul>
      * Changes to other values are ignored. This method is called for BUY, SELL and ORDER transactions.
      * @param request The transaction request with the outcome of processing, including the values returned from

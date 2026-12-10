@@ -217,7 +217,7 @@ public interface ITransactionRequest {
     }
 
     /**
-     * QR code data shown to the customer after a buy transaction.
+     * QR code data shown to the customer after the transaction.
      *
      * @return QR code data, or null if none
      */
@@ -226,7 +226,7 @@ public interface ITransactionRequest {
     }
 
     /**
-     * Sets QR code data shown to the customer after a buy transaction.
+     * Sets QR code data shown to the customer after the transaction.
      *
      * @param qrCodeData QR code data, or null if none
      */
