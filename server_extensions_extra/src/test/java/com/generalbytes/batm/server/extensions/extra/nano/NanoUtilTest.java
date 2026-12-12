@@ -7,6 +7,8 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 /**
@@ -28,6 +30,17 @@ class NanoUtilTest {
                 "nano:nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz"));
         assertEquals(ACCOUNT, UTIL.parseAddress( // URI with query
                 "nano:nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz?amount=42"));
+        assertEquals(ACCOUNT, UTIL.parseAddress( // Upper case
+                "NANO_34QJPC8T1U6WNB584PC4IWSUKWA8JHROBPX4OEA5GBAITNQAFM6QSGOACPIZ"));
+    }
+
+    @Test
+    void testParseAddressRejectsBadChecksum() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> UTIL.parseAddress(
+                "nano_34qjpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiy"));
+        assertTrue(e.getMessage().contains("checksum"));
+        assertThrows(IllegalArgumentException.class, () -> UTIL.parseAddress(
+                "nano:nano_34qkpc8t1u6wnb584pc4iwsukwa8jhrobpx4oea5gbaitnqafm6qsgoacpiz?amount=42"));
     }
 
     @Test
