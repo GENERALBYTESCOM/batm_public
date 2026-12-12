@@ -1,16 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect id="backgroundrect" width="100%" height="100%" x="0" y="0" fill="none" stroke="none"/>
-    <style type="text/css">.st0{fill:url(#path4251-6_1_);}
-        .st1{fill:#FFFFFF;}
-        .st2{opacity:0.5;fill:#FFFFFF;stroke:#000000;stroke-width:0.5;enable-background:new    ;}
+    <style type="text/css">.st1{fill:#FFFFFF;}
+        .st2{opacity:0.5;fill:#FFFFFF;enable-background:new    ;stroke:none;}
         .st3{fill:#F04E25;}</style>
 
     <g style="">
         <title>background</title>
         <rect fill="none" id="canvas_background" height="402" width="582" y="-1" x="-1"/>
     </g>
-    <g style="" class="currentLayer"><path fill="#242424" fill-opacity="1" stroke="#242424" stroke-opacity="1" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round" stroke-linecap="butt" stroke-dashoffset="" fill-rule="nonzero" opacity="0.32" marker-start="" marker-mid="" marker-end="" d="M5.5,61.75000048273495 C5.5,31.777625653766577 30.122582022786645,7.500002042302185 60.52083143363427,7.500002042302185 C90.91908084448191,7.500002042302185 115.5416628672685,31.777625653766577 115.5416628672685,61.75000048273495 C115.5416628672685,91.72237531170332 90.91908084448191,115.99999892316771 60.52083143363427,115.99999892316771 C30.122582022786645,115.99999892316771 5.5,91.72237531170332 5.5,61.75000048273495 z" id="svg_5" class="selected"/>
+    <g style="" class="currentLayer">
         <title>Layer 1</title>
-        <path d="m6.7,48.1c7.4,-29.8 37.5,-47.9 67.2,-40.4c29.7,7.4 47.8,37.5 40.4,67.3c-7.4,29.7 -37.5,47.8 -67.3,40.4c-29.7,-7.5 -47.8,-37.6 -40.3,-67.3z" class="st0" id="path4251-6"/>
         <path d="m113.4,73.3c-7.3,29.5 -37.2,47.4 -66.7,40c-29.5,-7.3 -47.4,-37.1 -40.1,-66.6c7.4,-29.5 37.2,-47.4 66.7,-40.1c29.5,7.4 47.4,37.2 40.1,66.7z" class="st1" id="path4251"/>
         <path d="m56.8,74.7l3.6,-13.5l8.5,-3.1l2.1,-7.9l-0.2,-0.2l-8.3,3l6,-22.6l-17,0l-7.8,29.6l-6.5,2.4l-2.2,8.1l6.5,-2.4l-4.6,17.4l45.3,0l2.8,-10.8l-28.2,0" class="st1" id="path4985"/>
         <path d="m115,60c0,30.4 -24.6,55 -55,55c-30.4,0 -55,-24.6 -55,-55c0,-30.4 24.6,-55 55,-55c30.4,0 55,24.6 55,55" class="st2" id="path6359"/>

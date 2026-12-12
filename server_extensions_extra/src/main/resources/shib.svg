@@ -2,10 +2,6 @@
   viewBox="0 0 120 120">
   <defs>
     <style>
-      .cls-1 {
-        fill: url(#linear-gradient);
-      }
-
       .cls-2 {
         fill: #fff;
       }
@@ -30,18 +26,11 @@
         fill: #ff8300;
       }
     </style>
-    <linearGradient id="linear-gradient" x1="-1306.8" y1="-260.7" x2="-926.97" y2="-94.04"
-      gradientTransform="translate(-969.33 -75.29) rotate(180) scale(1.01)" gradientUnits="userSpaceOnUse">
-      <stop offset="0" />
-      <stop offset="1" stop-color="#1a1a1a" stop-opacity="0" />
-    </linearGradient>
   </defs>
   <g id="Layer_2" data-name="Layer 2">
     <g id="Layer_1-2" data-name="Layer 1">
       <g id="Layer_2-2" data-name="Layer 2">
         <g id="Layer_1-2-2" data-name="Layer 1-2">
-          <path id="path4251-6" class="cls-1"
-            d="M1.8,46.15c8-31.85,40.57-51.24,72.71-43.3s51.71,40.21,43.69,72.07-40.56,51.24-72.7,43.3S-6.22,78,1.79,46.16Z" />
           <path id="path4251" class="cls-2"
             d="M117.14,73.18c-8,31.57-40.21,50.78-72.06,42.9S-6.16,76.23,1.79,44.66,42-6.11,73.84,1.76s51.24,39.84,43.3,71.41Z" />
           <path id="path6359" class="cls-3"
