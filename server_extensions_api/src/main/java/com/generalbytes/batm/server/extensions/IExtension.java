@@ -18,6 +18,7 @@
 
 package com.generalbytes.batm.server.extensions;
 
+import com.generalbytes.batm.server.extensions.accountwithdrawal.IAccountWithdrawalProvider;
 import com.generalbytes.batm.server.extensions.aml.IAMLProvider;
 import com.generalbytes.batm.server.extensions.aml.IExternalIdentityProvider;
 import com.generalbytes.batm.server.extensions.aml.scoring.ITransactionScoringProvider;
@@ -93,6 +94,19 @@ public interface IExtension {
      * @see com.generalbytes.batm.server.extensions.payment.external.IExternalPaymentProvider
      */
     default IExternalPaymentProvider createExternalPaymentProvider() {
+        return null;
+    }
+
+    /**
+     * This method is used for creating implementation of an account withdrawal provider, which allows customers
+     * to withdraw cash from a terminal against the balance of their account in an external system.
+     *
+     * @param accountWithdrawalProviderLogin colon-separated list of parameters for the provider.
+     *                                       The first parameter ("prefix") defines which provider to use.
+     * @return the provider or {@code null} if this extension does not support the prefix
+     * @see IAccountWithdrawalProvider
+     */
+    default IAccountWithdrawalProvider createAccountWithdrawalProvider(String accountWithdrawalProviderLogin) {
         return null;
     }
 
