@@ -9,25 +9,21 @@ import lombok.Data;
 public class AccountWithdrawalCompletionResult {
 
     /**
-     * Not null status of the call.
+     * <ul>
+     *     <li>{@code true}: the withdrawal is completed. Also returned when the same withdrawal was already completed
+     *     before.</li>
+     *     <li>{@code false}: the withdrawal is not completed, the extension refuses or a temporary or unexpected
+     *     failure occurred. CAS repeats the call by a background job with growing intervals and alerts the operator
+     *     after repeated failures, the call is never dropped.</li>
+     * </ul>
      */
-    private final AccountWithdrawalCompletionStatus status;
-
-    /**
-     * Optional human-readable detail, logged by the server. For {@link AccountWithdrawalCompletionStatus#DECLINED} it should
-     * contain the reason. <b>Must not contain any sensitive data!</b>
-     */
-    private final String message;
+    private final boolean success;
 
     public static AccountWithdrawalCompletionResult success() {
-        return new AccountWithdrawalCompletionResult(AccountWithdrawalCompletionStatus.SUCCESS, null);
+        return new AccountWithdrawalCompletionResult(true);
     }
 
-    public static AccountWithdrawalCompletionResult declined(String reason) {
-        return new AccountWithdrawalCompletionResult(AccountWithdrawalCompletionStatus.DECLINED, reason);
-    }
-
-    public static AccountWithdrawalCompletionResult error(String message) {
-        return new AccountWithdrawalCompletionResult(AccountWithdrawalCompletionStatus.ERROR, message);
+    public static AccountWithdrawalCompletionResult failure() {
+        return new AccountWithdrawalCompletionResult(false);
     }
 }

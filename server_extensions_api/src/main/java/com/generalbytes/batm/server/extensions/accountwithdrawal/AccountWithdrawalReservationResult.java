@@ -9,25 +9,20 @@ import lombok.Data;
 public class AccountWithdrawalReservationResult {
 
     /**
-     * Not null status of the call.
+     * <ul>
+     *     <li>{@code true}: the funds are reserved. Also returned when the same withdrawal was already reserved before.</li>
+     *     <li>{@code false}: the funds are not reserved, e.g. the account does not exist or is blocked, the available
+     *     balance is lower than the requested amount, or a temporary or unexpected failure occurred. CAS refuses the
+     *     withdrawal and calls {@link IAccountWithdrawalProvider#release(AccountWithdrawalReleaseRequest)}.</li>
+     * </ul>
      */
-    private final AccountWithdrawalReservationStatus status;
-
-    /**
-     * Optional human-readable detail, logged by the server. For {@link AccountWithdrawalReservationStatus#DECLINED} it should
-     * contain the reason. <b>Must not contain any sensitive data!</b>
-     */
-    private final String message;
+    private final boolean success;
 
     public static AccountWithdrawalReservationResult success() {
-        return new AccountWithdrawalReservationResult(AccountWithdrawalReservationStatus.SUCCESS, null);
+        return new AccountWithdrawalReservationResult(true);
     }
 
-    public static AccountWithdrawalReservationResult declined(String reason) {
-        return new AccountWithdrawalReservationResult(AccountWithdrawalReservationStatus.DECLINED, reason);
-    }
-
-    public static AccountWithdrawalReservationResult error(String message) {
-        return new AccountWithdrawalReservationResult(AccountWithdrawalReservationStatus.ERROR, message);
+    public static AccountWithdrawalReservationResult failure() {
+        return new AccountWithdrawalReservationResult(false);
     }
 }

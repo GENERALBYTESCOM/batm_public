@@ -9,25 +9,21 @@ import lombok.Data;
 public class AccountWithdrawalReleaseResult {
 
     /**
-     * Not null status of the call.
+     * <ul>
+     *     <li>{@code true}: the reservation is released. Also returned when the reservation is unknown or was already
+     *     released.</li>
+     *     <li>{@code false}: the reservation is not released, the extension refuses or a temporary or unexpected
+     *     failure occurred. CAS repeats the call by a background job with growing intervals and alerts the operator
+     *     after repeated failures, the call is never dropped.</li>
+     * </ul>
      */
-    private final AccountWithdrawalReleaseStatus status;
-
-    /**
-     * Optional human-readable detail, logged by the server. For {@link AccountWithdrawalReleaseStatus#DECLINED} it should
-     * contain the reason. <b>Must not contain any sensitive data!</b>
-     */
-    private final String message;
+    private final boolean success;
 
     public static AccountWithdrawalReleaseResult success() {
-        return new AccountWithdrawalReleaseResult(AccountWithdrawalReleaseStatus.SUCCESS, null);
+        return new AccountWithdrawalReleaseResult(true);
     }
 
-    public static AccountWithdrawalReleaseResult declined(String reason) {
-        return new AccountWithdrawalReleaseResult(AccountWithdrawalReleaseStatus.DECLINED, reason);
-    }
-
-    public static AccountWithdrawalReleaseResult error(String message) {
-        return new AccountWithdrawalReleaseResult(AccountWithdrawalReleaseStatus.ERROR, message);
+    public static AccountWithdrawalReleaseResult failure() {
+        return new AccountWithdrawalReleaseResult(false);
     }
 }

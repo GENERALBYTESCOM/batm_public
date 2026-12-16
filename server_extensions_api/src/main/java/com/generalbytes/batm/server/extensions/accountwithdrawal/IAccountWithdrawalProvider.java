@@ -23,11 +23,13 @@ import com.generalbytes.batm.server.extensions.aml.IExternalIdentityProvider;
  *     The server calls them repeatedly (retries, restart of the server) and expects the same outcome as for the first call.
  *     The funds must never be reserved or debited twice. {@code getBalance} only reads and changes nothing.</li>
  *     <li>Methods are called synchronously with a timeout. A call that does not finish within the CAS timeout is
- *     treated as failed or unknown: it may or may not have had an effect in the extension, CAS may repeat it, and a
- *     {@code reserve} with an unknown outcome is followed by a {@code release}.</li>
- *     <li>Methods must not return {@code null}. Every result carries a status: {@code SUCCESS}, {@code DECLINED}
- *     (the extension refuses, the reason goes to the message) or {@code ERROR} (temporary failure, CAS may repeat
- *     the call). An exception thrown from a method is handled by the server as {@code ERROR}.</li>
+ *     treated as failed or unknown: it may or may not have had an effect in the extension. A failed or unknown
+ *     {@code reserve} is followed by a {@code release}, a failed {@code getBalance} is not repeated (the customer
+ *     authenticates again) and a failed {@code release} or {@code complete} is repeated by a background job.</li>
+ *     <li>Methods must not return {@code null}. The results of {@code reserve}, {@code release} and {@code complete}
+ *     carry only a flag whether the call succeeded. The result of {@code getBalance} carries only the balance and
+ *     its cryptocurrency, a failure is reported by a {@code null} balance. An exception thrown from a method is
+ *     handled by the server as a failure of the call.</li>
  *     <li>Nothing sensitive (PIN, tokens, authorization data) may be logged.</li>
  * </ul>
  *
@@ -39,10 +41,11 @@ public interface IAccountWithdrawalProvider {
      * Returns the balance of the account that is available for withdrawals.
      * <p>
      * Called when the customer authenticates at the terminal, before any withdrawal exists, to calculate the maximum
-     * amount the customer can withdraw.
+     * amount the customer can withdraw. A failed call is not repeated, the customer authenticates again.
      *
      * @param request identifies the account and the cryptocurrency
-     * @return the available balance, i.e. the account balance decreased by the active reservations
+     * @return the available balance, i.e. the account balance decreased by the active reservations. Zero means
+     * insufficient balance, a {@code null} balance means a failure, see {@link AccountWithdrawalBalanceResult}.
      */
     AccountWithdrawalBalanceResult getBalance(AccountWithdrawalBalanceRequest request);
 
@@ -51,13 +54,14 @@ public interface IAccountWithdrawalProvider {
      * until the reservation is completed or released.
      * <p>
      * Called after the customer confirms the amount at the terminal, before CAS tells the terminal to dispense cash.
-     * CAS calls it again when the outcome of the previous call is unknown (timeout, restart of the server).
+     * When the reservation is declined, fails or its outcome is unknown (timeout, restart of the server), CAS does not
+     * call it again but calls {@link #release(AccountWithdrawalReleaseRequest)}.
      * <p>
      * <b>A repeated call with the same {@code withdrawalId} and the same data must not reserve the funds again
      * and returns the original outcome.</b>
      *
      * @param request identifies the withdrawal and the amount to reserve
-     * @return the outcome of the reservation
+     * @return whether the funds are reserved, see {@link AccountWithdrawalReservationResult}
      */
     AccountWithdrawalReservationResult reserve(AccountWithdrawalReservationRequest request);
 
@@ -68,10 +72,10 @@ public interface IAccountWithdrawalProvider {
      * failed or timed out, or an error occurred after it), the terminal reported that nothing was dispensed, or the
      * operator resolved the withdrawal as not dispensed. A release that fails is retried by a background job.
      * <p>
-     * The call must return {@code SUCCESS} also when the reservation is unknown or was already released.
+     * The call must succeed also when the reservation is unknown or was already released.
      *
      * @param request identifies the withdrawal
-     * @return the outcome of the release
+     * @return whether the reservation is released, see {@link AccountWithdrawalReleaseResult}
      */
     AccountWithdrawalReleaseResult release(AccountWithdrawalReleaseRequest request);
 
@@ -86,7 +90,7 @@ public interface IAccountWithdrawalProvider {
      * <b>A repeated call with the same {@code withdrawalId} must not debit the account again.</b>
      *
      * @param request identifies the withdrawal and the dispensed amount
-     * @return the outcome of the completion
+     * @return whether the withdrawal is completed, see {@link AccountWithdrawalCompletionResult}
      */
     AccountWithdrawalCompletionResult complete(AccountWithdrawalCompletionRequest request);
 }
