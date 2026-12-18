@@ -1,54 +1,54 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <data-set xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <record>
-        <Country>Belarus / Bélarus</Country>
-        <LastName>Atabekov</LastName>
-        <GivenName>Khazalbek Bakhtibekovich</GivenName>
-        <Item>1</Item>
+        <Country-Pays>Belarus / Bélarus</Country-Pays>
+        <LastName-NomDeFamille>Atabekov</LastName-NomDeFamille>
+        <GivenName-Prenom>Khazalbek Bakhtibekovich</GivenName-Prenom>
+        <Item-NumeroDarticle>1</Item-NumeroDarticle>
     </record>
     <record>
-        <Country>Belarus / Bélarus</Country>
-        <LastName>Balaba</LastName>
-        <GivenName>Dmitry Vladimirovich</GivenName>
-        <DateOfBirth>1972</DateOfBirth>
-        <Item>2</Item>
+        <Country-Pays>Belarus / Bélarus</Country-Pays>
+        <LastName-NomDeFamille>Balaba</LastName-NomDeFamille>
+        <GivenName-Prenom>Dmitry Vladimirovich</GivenName-Prenom>
+        <DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>1972</DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>
+        <Item-NumeroDarticle>2</Item-NumeroDarticle>
     </record>
     <record>
-        <Country>Zimbabwe</Country>
-        <LastName>Chindori-Chininga </LastName>
-        <GivenName>Edward </GivenName>
-        <DateOfBirth>1955-03-14</DateOfBirth>
-        <Schedule>N/A</Schedule>
-        <Item>8</Item>
+        <Country-Pays>Zimbabwe</Country-Pays>
+        <LastName-NomDeFamille>Chindori-Chininga </LastName-NomDeFamille>
+        <GivenName-Prenom>Edward </GivenName-Prenom>
+        <DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>1955-03-14</DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>
+        <Schedule-Annexe>N/A</Schedule-Annexe>
+        <Item-NumeroDarticle>8</Item-NumeroDarticle>
     </record>
     <record>
-        <Country>Belarus / Bélarus</Country>
-        <LastName>Barsukov</LastName>
-        <GivenName>Aleksandr Petrovich</GivenName>
-        <DateOfBirth>1965-04-29</DateOfBirth>
-        <Item>3</Item>
+        <Country-Pays>Belarus / Bélarus</Country-Pays>
+        <LastName-NomDeFamille>Barsukov</LastName-NomDeFamille>
+        <GivenName-Prenom>Aleksandr Petrovich</GivenName-Prenom>
+        <DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>1965-04-29</DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>
+        <Item-NumeroDarticle>3</Item-NumeroDarticle>
     </record>
     <record>
-        <Country>Burma / Birmanie</Country>
-        <Entity>Air Bagan</Entity>
-        <Aliases>Air Bagan Holdings Pte. Ltd., Air Bagan Limited</Aliases>
-        <Schedule>1</Schedule>
-        <Item>1</Item>
+        <Country-Pays>Burma / Birmanie</Country-Pays>
+        <EntityOrShip-EntiteOuNavire>Air Bagan</EntityOrShip-EntiteOuNavire>
+        <Aliases-Alias>Air Bagan Holdings Pte. Ltd., Air Bagan Limited</Aliases-Alias>
+        <Schedule-Annexe>1</Schedule-Annexe>
+        <Item-NumeroDarticle>1</Item-NumeroDarticle>
     </record>
     <record>
-        <Country>Syria / Syrie</Country>
-        <Title>Major General/major-général</Title>
-        <LastName>Al-Ahmad</LastName>
-        <GivenName>Jumah </GivenName>
-        <Schedule>2</Schedule>
-        <Item>60</Item>
+        <Country-Pays>Syria / Syrie</Country-Pays>
+        <TitleOrShipType-TitreOuTypeDeNavire>Major General/major-général</TitleOrShipType-TitreOuTypeDeNavire>
+        <LastName-NomDeFamille>Al-Ahmad</LastName-NomDeFamille>
+        <GivenName-Prenom>Jumah </GivenName-Prenom>
+        <Schedule-Annexe>2</Schedule-Annexe>
+        <Item-NumeroDarticle>60</Item-NumeroDarticle>
     </record>
     <record>
-        <Country>Zimbabwe</Country>
-        <LastName>Mumbengegwi </LastName>
-        <GivenName>Samuel Creighton</GivenName>
-        <DateOfBirth>1942-10-23</DateOfBirth>
-        <Schedule>N/A</Schedule>
-        <Item>26</Item>
+        <Country-Pays>Zimbabwe</Country-Pays>
+        <LastName-NomDeFamille>Mumbengegwi </LastName-NomDeFamille>
+        <GivenName-Prenom>Samuel Creighton</GivenName-Prenom>
+        <DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>1942-10-23</DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire>
+        <Schedule-Annexe>N/A</Schedule-Annexe>
+        <Item-NumeroDarticle>26</Item-NumeroDarticle>
     </record>
 </data-set>
