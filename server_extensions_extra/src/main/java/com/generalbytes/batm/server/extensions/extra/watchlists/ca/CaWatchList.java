@@ -2,8 +2,10 @@ package com.generalbytes.batm.server.extensions.extra.watchlists.ca;
 
 import com.generalbytes.batm.server.extensions.extra.watchlists.AbstractWatchList;
 import com.generalbytes.batm.server.extensions.extra.watchlists.ca.tags.DataSet;
+import com.generalbytes.batm.server.extensions.extra.watchlists.ca.tags.Record;
 import com.generalbytes.batm.server.extensions.watchlist.WatchListQuery;
 import com.generalbytes.batm.server.extensions.watchlist.WatchListResult;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -11,6 +13,7 @@ import javax.xml.bind.JAXBContext;
 import javax.xml.bind.JAXBException;
 import javax.xml.bind.Unmarshaller;
 import java.io.File;
+import java.util.List;
 
 public class CaWatchList extends AbstractWatchList<ParsedSanctions> {
 
@@ -70,14 +73,35 @@ public class CaWatchList extends AbstractWatchList<ParsedSanctions> {
 
             Unmarshaller unmarshaller = jc.createUnmarshaller();
             DataSet sanctions = (DataSet) unmarshaller.unmarshal(xmlFile);
-            if (sanctions != null) {
-                return true;
-            }
+            return sanctions != null && hasValidRecords(sanctions);
         } catch (JAXBException e) {
             log.error("Error", e);
         }
 
         return false;
+    }
+
+    /**
+     * JAXB skips unknown elements, so a renamed element in the source file would silently leave the records empty.
+     *
+     * @param dataSet parsed sanctions file
+     * @return {@code true} if the file has records and each has the country and item its party ID is built from
+     */
+    private boolean hasValidRecords(DataSet dataSet) {
+        List<Record> records = dataSet.getRecords();
+        if (records == null || records.isEmpty()) {
+            log.error("Canadian sanctions list contains no records");
+            return false;
+        }
+        long invalidRecords = records.stream()
+            .filter(r -> StringUtils.isBlank(r.getCountry()) || StringUtils.isBlank(r.getItem()))
+            .count();
+        if (invalidRecords > 0) {
+            log.error("{} of {} records in Canadian sanctions list have no country or item, the file format has probably changed",
+                invalidRecords, records.size());
+            return false;
+        }
+        return true;
     }
 
     @Override
