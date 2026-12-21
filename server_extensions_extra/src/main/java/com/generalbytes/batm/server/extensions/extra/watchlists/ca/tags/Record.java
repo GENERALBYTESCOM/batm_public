@@ -19,23 +19,23 @@ import javax.xml.bind.annotation.XmlType;
 })
 public class Record {
 
-    @XmlElement(name = "Country")
+    @XmlElement(name = "Country-Pays")
     private String country;
-    @XmlElement(name = "LastName")
+    @XmlElement(name = "LastName-NomDeFamille")
     private String lastName;
-    @XmlElement(name = "GivenName")
+    @XmlElement(name = "GivenName-Prenom")
     private String givenName;
-    @XmlElement(name = "DateOfBirth")
+    @XmlElement(name = "DateOfBirthOrShipBuildDate-DateDeNaissanceOuDateDeConstructionDuNavire")
     private String dateOfBirth;
-    @XmlElement(name ="Item" )
+    @XmlElement(name = "Item-NumeroDarticle")
     private String item;
-    @XmlElement(name = "Entity")
+    @XmlElement(name = "EntityOrShip-EntiteOuNavire")
     private String entity;
-    @XmlElement(name = "Aliases")
+    @XmlElement(name = "Aliases-Alias")
     private String aliases;
-    @XmlElement(name = "Schedule")
+    @XmlElement(name = "Schedule-Annexe")
     private String schedule;
-    @XmlElement(name = "Title")
+    @XmlElement(name = "TitleOrShipType-TitreOuTypeDeNavire")
     private String title;
 
     public String getCountry() {
